@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carta a los Reyes Magos</title>
+<meta name="description" content="Una carta para Melchor, Gaspar y Baltasar.">
+<meta name="theme-color" content="#0a1230">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+<style>
+:root{
+  --noche:#0a1230; --tinta:#1c2247; --tinta2:#5a5f7d;
+  --granate:#8d1f41; --oro:#f3c76f; --papel:#fffcf5;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  --serif:ui-serif,"New York",Georgia,serif;
+  --muelle:cubic-bezier(.3,1.5,.5,1);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--noche);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased;line-height:1.45}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:1.06;text-wrap:balance}
+
+/* ---------- Cielo ---------- */
+.cielo,.cielo>*{position:fixed;inset:0;pointer-events:none}
+.cielo{z-index:0;height:100lvh;background:linear-gradient(#070d26,#141f52 55%,#3a3673)}
+.cielo>*{height:100lvh}
+.alba{opacity:0;background:linear-gradient(#27306b,#6d4a86 48%,#c97380 74%,#eda77f)}
+#polvo{width:100%}
+.cielo .estrella{inset:auto;left:78%;top:11%;width:0;height:0}
+.estrella svg{position:absolute;width:84px;height:84px;left:-42px;top:-42px;animation:latido 4s ease-in-out infinite}
+@keyframes latido{50%{transform:scale(1.18) rotate(4deg);opacity:.8}}
+.cielo .dunas{top:auto;bottom:0;height:24lvh;width:100%}
+.dunas svg{position:absolute;inset:0;width:100%;height:100%}
+.cielo .camellos{inset:auto;left:0;bottom:12.5lvh;height:auto;font-size:30px;display:flex;gap:14px;filter:brightness(0);opacity:.72}
+.camellos span{display:block;transform:scaleX(-1)}
+.camellos i{display:block;font-style:normal;animation:paso 1.5s ease-in-out infinite}
+.camellos span:nth-child(2) i{animation-delay:-.5s}
+.camellos span:nth-child(3) i{animation-delay:-1s}
+@keyframes paso{50%{transform:translateY(-2px) rotate(-3deg)}}
+
+/* ---------- Píldora de estado ---------- */
+.isla{position:fixed;z-index:20;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:9px;height:36px;padding:0 16px 0 12px;border-radius:99px;white-space:nowrap;
+  font-size:14px;font-weight:600;background:rgba(12,17,45,.55);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.22),0 8px 24px rgba(0,0,0,.22)}
+.isla svg{width:18px;height:18px;transform:rotate(-90deg)}
+.isla circle{fill:none;stroke-width:3;stroke:rgba(255,255,255,.22)}
+.isla circle+circle{stroke:var(--oro);stroke-linecap:round;stroke-dasharray:44;stroke-dashoffset:44}
+#estado.cambia{animation:entra .45s var(--muelle)}
+@keyframes entra{from{opacity:0;transform:translateY(7px) scale(.94)}}
+
+/* ---------- Escena del sobre ---------- */
+main{position:relative;z-index:1}
+.viaje{position:relative;height:800vh}
+.escena{position:sticky;top:0;height:100vh;height:100svh}
+.frase{position:absolute;left:24px;right:24px;text-align:center;opacity:0;pointer-events:none}
+.frase h1{font-size:clamp(42px,12vw,76px)}
+.frase h2{font-size:clamp(31px,8.4vw,52px)}
+.frase p{margin-top:12px;font-size:17px;color:rgba(255,255,255,.8)}
+#f-inicio{top:19%}
+#f-cierre{top:20%}
+#f-envio{top:36%}
+.desliza{position:absolute;bottom:max(26px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:15px;font-weight:500}
+.desliza b{display:block;margin:0 auto 9px;width:24px;height:38px;border-radius:14px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+.desliza b::after{content:"";display:block;width:4px;height:8px;border-radius:4px;background:#fff;margin:0 auto;animation:dedo 1.8s ease-in-out infinite}
+@keyframes dedo{0%{transform:translateY(22px);opacity:0}35%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+
+.sobre{position:absolute;left:50%;top:0;width:var(--w);height:var(--h);margin-left:calc(var(--w)/-2);will-change:transform}
+#sobre-detras{z-index:1}
+#sobre-delante{z-index:3}
+.fondo{position:absolute;inset:0;border-radius:20px;background:linear-gradient(#5f1230,var(--granate));box-shadow:0 34px 70px rgba(3,6,25,.5)}
+.bolsillo{position:absolute;inset:0;border-radius:20px;overflow:hidden}
+.vidrio{position:absolute;inset:0;border-radius:20px;
+  -webkit-clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+  background:linear-gradient(160deg,rgba(255,250,240,.74),rgba(255,226,214,.52));
+  -webkit-backdrop-filter:blur(9px) saturate(150%);backdrop-filter:blur(9px) saturate(150%)}
+.sobre svg.lineas{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.solapa{position:absolute;left:0;top:0;width:100%;height:64%;transform-origin:50% 0;overflow:visible;-webkit-backface-visibility:visible}
+.sello{position:absolute;left:50%;top:61%;width:62px;height:62px;margin:-31px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 32% 26%,#d2587c,var(--granate) 58%,#64122e);
+  box-shadow:0 7px 16px rgba(70,8,32,.45),inset 0 1.5px 1px rgba(255,255,255,.5),inset 0 0 0 5px rgba(255,255,255,.09)}
+.sello svg{width:32px}
+
+/* ---------- Carta ---------- */
+.carta{position:absolute;z-index:2;left:50%;top:0;width:var(--lw);margin-left:calc(var(--lw)/-2);overflow:hidden;transform-origin:50% 0;
+  color:var(--tinta);border-radius:30px;will-change:transform,height;visibility:hidden;
+  background:linear-gradient(rgba(255,253,248,.93),rgba(255,249,240,.86));
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+  box-shadow:0 28px 70px rgba(4,8,32,.38),inset 0 0 0 1px rgba(255,255,255,.75)}
+.dentro{padding:30px 24px 34px}
+.cabeza{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--tinta2);margin-bottom:20px}
+.cabeza svg{width:34px}
+.carta h2{font-size:clamp(33px,9vw,46px)}
+.carta p{font-size:17px;margin-top:16px;line-height:1.52}
+.regalos{list-style:none;padding:0;margin:24px 0 8px;border-radius:22px;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 .5px rgba(28,34,71,.12)}
+.regalos li{display:flex;align-items:center;gap:14px;padding:12px 14px;position:relative;
+  opacity:0;transform:translateY(26px) scale(.95);transition:opacity .5s,transform .7s var(--muelle)}
+.regalos li.ve{opacity:1;transform:none}
+.regalos li+li::before{content:"";position:absolute;top:0;left:72px;right:0;height:.5px;background:rgba(28,34,71,.2)}
+.icono{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:linear-gradient(#fff,#f6e6cf);box-shadow:0 2px 6px rgba(28,34,71,.13)}
+.regalos strong{display:block;font-weight:600;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.regalos small{display:block;font-size:14px;color:var(--tinta2);margin-top:2px}
+.carta .firma{font-family:var(--serif);font-style:italic;font-size:29px;margin-top:4px}
+
+/* ---------- Final ---------- */
+.final{position:relative;padding:14vh 20px calc(26vh + env(safe-area-inset-bottom));max-width:600px;margin:auto}
+.final h2{font-size:clamp(40px,11vw,64px);text-align:center;margin-bottom:28px}
+.tarjeta{color:var(--tinta);border-radius:28px;padding:22px;margin-top:16px;background:rgba(255,250,246,.76);
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.9),inset 0 1px 0 #fff,0 18px 44px rgba(20,14,50,.24)}
+.tarjeta h3{font-size:17px;font-weight:600}
+.cuenta{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;text-align:center}
+.cuenta b{display:block;font-size:clamp(32px,10vw,46px);font-weight:300;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.cuenta span{font-size:13px;color:#464b6b}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;font-size:17px;cursor:pointer}
+.fila+.fila{border-top:.5px solid rgba(28,34,71,.2)}
+.fila input{appearance:none;-webkit-appearance:none;flex:none;width:52px;height:32px;border-radius:32px;background:rgba(28,34,71,.24);position:relative;transition:background .3s;cursor:pointer;margin:0}
+.fila input::after{content:"";position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .4s var(--muelle)}
+.fila input:checked{background:var(--granate)}
+.fila input:checked::after{transform:translateX(20px)}
+#aviso{font-size:15px;color:#464b6b;margin-top:10px;min-height:1.45em}
+.boton{display:block;margin:28px auto 0;min-height:50px;padding:0 26px;border:0;border-radius:99px;font:600 17px var(--sans);color:#fff;cursor:pointer;
+  background:rgba(20,18,58,.6);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.4),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .35s var(--muelle)}
+.boton:active{transform:scale(.94)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.sube{opacity:0;transform:translateY(44px) scale(.96);transition:opacity .7s,transform .9s cubic-bezier(.2,.9,.3,1)}
+.sube.ve{opacity:1;transform:none}
+
+/* ---------- Sin animaciones (ajuste de accesibilidad) ---------- */
+.calma *,.calma *::after{animation:none!important;transition:none!important}
+.calma .viaje{height:auto;padding:90px 0 20px}
+.calma .escena{position:static;height:auto}
+.calma .sobre,.calma .desliza,.calma #f-cierre,.calma #f-envio{display:none}
+.calma #f-inicio{position:static;opacity:1!important;margin-bottom:32px}
+.calma .carta{position:relative;visibility:visible}
+.calma .regalos li,.calma .sube{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="cielo" aria-hidden="true">
+  <div class="alba" id="alba"></div>
+  <canvas id="polvo"></canvas>
+  <div class="estrella" id="estrella"><svg viewBox="-60 -60 120 120">
+    <defs><radialGradient id="halo"><stop stop-color="#ffe7ac" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
+    <circle r="52" fill="url(#halo)"/>
+    <path d="M0-44Q3-6 24 0 3 6 0 44-3 6-24 0-3-6 0-44Z" fill="#fff6dc"/>
+  </svg></div>
+  <div class="camellos" id="camellos"><span><i>🐪</i></span><span><i>🐪</i></span><span><i>🐪</i></span></div>
+  <div class="dunas"><svg viewBox="0 0 400 100" preserveAspectRatio="none">
+    <path d="M0 50Q90 34 190 50T400 40V100H0Z" fill="#141237"/>
+    <path d="M0 76Q120 42 240 72T400 62V100H0Z" fill="#0b0a25"/>
+  </svg></div>
+</div>
+
+<div class="isla" role="status"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7"/><circle cx="9" cy="9" r="7" id="anillo"/></svg><span id="estado">Para Oriente</span></div>
+
+<main>
+  <section class="viaje" id="viaje">
+    <div class="escena" id="escena">
+      <div class="frase" id="f-inicio"><h1>Queridos Reyes Magos</h1><p>Hay una carta esperándoos.</p></div>
+      <div class="frase" id="f-cierre"><h2>Que nunca nos falte la ilusión</h2></div>
+      <div class="frase" id="f-envio"><h2>Sigue la estrella</h2><p>Tu carta ya va camino de Oriente.</p></div>
+
+      <div class="sobre" id="sobre-detras" aria-hidden="true">
+        <svg class="solapa" id="solapa-dentro" viewBox="0 0 100 64" preserveAspectRatio="none">
+          <path d="M4 0H96Q100 0 97 4L54 60Q50 65 46 60L3 4Q0 0 4 0Z" fill="#a52a50"/>
+          <path d="M11 4H89L52 53Q50 55.500 48 53Z" fill="none" stroke="#f3c76f" stroke-opacity=".65" stroke-width=".6"/>
+        </svg>
+        <div class="fondo"></div>
+      </div>
+
+      <article class="carta" id="carta"><div class="dentro" id="dentro">
+        <div class="cabeza"><span>Noche de Reyes</span>
+          <svg viewBox="0 0 40 28" aria-hidden="true"><path d="M4 23 2 7l10 8L20 2l8 13 10-8-2 16Z" fill="#e3ab45"/><circle cx="20" cy="18" r="2.400" fill="#8d1f41"/></svg></div>
+        <h2>Queridos Melchor, Gaspar y Baltasar:</h2>
+        <p id="saludo"></p>
+        <ul class="regalos" id="regalos"></ul>
+        <p id="despedida"></p>
+        <p>Con mucho cariño,</p>
+        <p class="firma" id="firma"></p>
+      </div></article>
+
+      <div class="sobre" id="sobre-delante" aria-hidden="true">
+        <div class="bolsillo"><div class="vidrio"></div></div>
+        <svg class="lineas" viewBox="0 0 100 100" preserveAspectRatio="none"><g fill="none" stroke="#fff" vector-effect="non-scaling-stroke">
+          <path d="M2 2 50 58 98 2" stroke-opacity=".9" vector-effect="non-scaling-stroke"/>
+          <path d="M2 98 40 47M98 98 60 47" stroke-opacity=".5" vector-effect="non-scaling-stroke"/></g></svg>
+        <svg class="solapa" id="solapa-fuera" viewBox="0 0 100 64" preserveAspectRatio="none">
+          <defs><linearGradient id="gs" x2="0" y2="1"><stop stop-color="#fff8ee"/><stop offset="1" stop-color="#f6dcd0"/></linearGradient></defs>
+          <path d="M4 0H96Q100 0 97 4L54 60Q50 65 46 60L3 4Q0 0 4 0Z" fill="url(#gs)" stroke="#fff" stroke-width=".5"/>
+        </svg>
+        <div class="sello" id="sello"><svg viewBox="0 0 40 28"><path d="M4 25 2 7l10 8L20 2l8 13 10-8-2 18Z" fill="#f3c76f"/></svg></div>
+      </div>
+
+      <div class="desliza" id="desliza"><b></b>Desliza para abrir el sobre</div>
+    </div>
+  </section>
+
+  <section class="final">
+    <h2 class="sube">Feliz Navidad y felices Reyes</h2>
+    <div class="tarjeta sube"><h3 id="titulo-cuenta">Faltan para el Día de Reyes</h3>
+      <div class="cuenta"><div><b id="d">0</b><span>días</span></div><div><b id="h">0</b><span>horas</span></div><div><b id="m">0</b><span>min</span></div><div><b id="s">0</b><span>seg</span></div></div></div>
+    <div class="tarjeta sube"><h3 style="margin-bottom:8px">Antes de dormir</h3>
+      <label class="fila">Zapatos junto a la ventana<input type="checkbox"></label>
+      <label class="fila">Agua para los camellos<input type="checkbox"></label>
+      <label class="fila">Turrón para Sus Majestades<input type="checkbox"></label>
+      <p id="aviso" aria-live="polite">Déjalo todo listo la noche del 5.</p></div>
+    <button class="boton sube" id="otra">Volver a abrir la carta</button>
+  </section>
+</main>
+
+<script>
+/* =====================================================
+   EDITA AQUÍ TU CARTA
+   Cada regalo: icono (emoji), nombre y nota (opcional)
+   ===================================================== */
+const CARTA = {
+  nombre: "Tu nombre",
+  saludo: "Este año he intentado portarme lo mejor posible. Sé que venís de muy lejos y que tenéis muchas casas que visitar, así que os dejo aquí mis deseos:",
+  regalos: [
+    { icono: "✨", nombre: "Colonia", nota: "Paco Rabanne, Sauvage o Jean Paul Gaultier" },
+    { icono: "⚽", nombre: "Botas de fútbol 7", nota: "Mercurial" },
+    { icono: "♠️", nombre: "Set de póker", nota: "Para las noches de cartas" },
+    { icono: "🥃", nombre: "Botella de whisky", nota: "Del bueno" },
+    { icono: "🧩", nombre: "LEGO o puzles", nota: "Para montar con calma" }
+  ],
+  despedida: "Y si os queda sitio en los camellos, traed también salud, abrazos y tiempo para estar juntos. La magia de verdad es compartirlo."
+};
+/* ===================================================== */
+
+const $ = id => document.getElementById(id);
+$("saludo").textContent = CARTA.saludo;
+$("despedida").textContent = CARTA.despedida;
+$("firma").textContent = CARTA.nombre;
+CARTA.regalos.forEach(r => {
+  const li = document.createElement("li"), ic = document.createElement("span"), tx = document.createElement("div"), st = document.createElement("strong");
+  ic.className = "icono"; ic.textContent = r.icono || "🎁"; ic.setAttribute("aria-hidden", "true");
+  st.textContent = r.nombre; tx.append(st);
+  if (r.nota) { const sm = document.createElement("small"); sm.textContent = r.nota; tx.append(sm); }
+  li.append(ic, tx); $("regalos").append(li);
+});
+
+const calma = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.toggle("calma", calma);
+const filas = [...document.querySelectorAll(".regalos li")];
+
+/* ---------- Utilidades ---------- */
+const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const mez = (a, b, t) => a + (b - a) * t;
+const suave = t => t * t * (3 - 2 * t);
+
+/* ---------- Medidas y fases del scroll ---------- */
+let vw, vh, W, H, LW, LH, H0, s0, F, total;
+function medir() {
+  vw = document.documentElement.clientWidth;
+  LW = Math.min(vw - 28, 560);
+  document.documentElement.style.setProperty("--lw", LW + "px");
+  if (calma) return;
+  vh = $("escena").offsetHeight;
+  W = Math.min(vw * .86, 440, vh * .62); H = W * .64;
+  const e = document.documentElement.style;
+  e.setProperty("--w", W + "px"); e.setProperty("--h", H + "px");
+  LH = $("dentro").offsetHeight;
+  s0 = W * .9 / LW; H0 = H * .86;
+  const dur = [.7, 1, .9, .45 + Math.max(0, LH - vh * .82) / vh, .9, 1, .7, 1.1];
+  F = []; let a = 0;
+  dur.forEach(d => { F.push([a, a + d * vh]); a += d * vh; });
+  total = a;
+  $("viaje").style.height = total + vh + "px";
+}
+
+let antes = "";
+function estado(t) {
+  if (t === antes) return; antes = t;
+  const e = $("estado"); e.textContent = t;
+  e.classList.remove("cambia"); void e.offsetWidth; e.classList.add("cambia");
+}
+const ver = (el, o, y = 0) => { el.style.opacity = o; el.style.transform = `translateY(${y}px)`; };
+
+let cerrado = true;
+function pintar(y) {
+  const f = i => lim((y - F[i][0]) / (F[i][1] - F[i][0]));
+  const abre = f(0), sale = suave(f(1)), crece = suave(f(2)), lee = f(3), pliega = suave(f(4)), entra = suave(f(5)), cierra = f(6), vuela = f(7);
+
+  const fuera = sale - entra;          // 0 dentro del sobre, 1 fuera
+  const grande = crece - pliega;       // 0 doblada, 1 desplegada
+  const angulo = 180 * suave(lim((abre - .2) / .8)) * (1 - suave(lim(cierra / .75)));
+
+  /* Sobre */
+  const reposo = vh * .56 - H / 2 + (entra ? vh * .02 : 0);
+  let ey = mez(reposo, vh * .58, fuera);
+  ey = mez(ey, vh * 1.45, grande);
+  let ex = 0, es = 1, er = 0;
+  if (vuela > 0) {
+    const t = suave(lim(vuela / .8));
+    ex = (vw * .78 - vw / 2) * t - Math.sin(t * Math.PI) * vw * .16;
+    ey = mez(ey, vh * .11 - H / 2, t);
+    es = mez(1, .03, t); er = Math.sin(t * Math.PI) * -16;
+  }
+  const flota = (1 - Math.min(1, abre * 4)) * Math.sin(performance.now() / 900) * 6;
+  const tr = `translate3d(${ex}px,${ey + flota}px,0) rotate(${er}deg) scale(${es})`;
+  const vis = vuela >= .82 ? "hidden" : "visible";
+  for (const id of ["sobre-detras", "sobre-delante"]) { $(id).style.transform = tr; $(id).style.visibility = vis; }
+
+  /* Solapa: exterior hasta 90°, forro a partir de ahí */
+  const giro = `perspective(900px) rotateX(${angulo}deg)`;
+  const so = $("solapa-fuera"), sd = $("solapa-dentro");
+  so.style.transform = sd.style.transform = giro;
+  so.style.display = angulo < 90 ? "" : "none";
+  sd.style.display = angulo >= 90 ? "" : "none";
+
+  /* Sello de lacre */
+  const quita = lim(abre / .2), pone = lim((cierra - .75) / .2);
+  const sello = pone > 0 ? pone : 1 - quita;
+  $("sello").style.opacity = sello;
+  $("sello").style.transform = `scale(${pone > 0 ? mez(2.1, 1, suave(pone)) : mez(1, 1.35, quita)}) rotate(${(1 - sello) * 25}deg)`;
+  if (pone >= 1 && !cerrado) { cerrado = true; chispas(vw / 2, ey + H * .61, 46); }
+  if (pone < .5 && abre > .5) cerrado = false;
+
+  /* Carta */
+  const c = $("carta");
+  const dentroY = ey + H * .07, fueraY = ey - H0 - 14;
+  const arriba = LH < vh * .82 ? (vh - LH) / 2 + 14 : vh * .1;
+  const abajo = Math.min(arriba, vh * .92 - LH);
+  const leeY = mez(arriba, abajo, lim((lee - .08) / .84));
+  /* al desplegar, la carta parte de su sitio junto al sobre, no del sobre que se va */
+  const juntoY = vh * .58 - H0 - 14;
+  const cy = grande > 0 ? mez(juntoY, leeY, grande) : mez(dentroY, fueraY, fuera);
+  const esc = mez(s0, 1, grande);
+  c.style.visibility = angulo > 60 ? "visible" : "hidden";
+  c.style.zIndex = fuera > .995 ? 5 : 2;
+  c.style.height = mez(H0 / s0, LH, grande) + "px";
+  c.style.transform = `translate3d(0,${cy}px,0) rotate(${Math.sin(fuera * Math.PI) * -2.2}deg) scale(${esc})`;
+
+  /* Los regalos aparecen al llegar a ellos */
+  const base = c.getBoundingClientRect().top;
+  filas.forEach(li => li.classList.toggle("ve", grande > .55 && base + li.offsetTop * esc < vh * .9));
+
+  /* Frases */
+  ver($("f-inicio"), 1 - lim(abre / .55), -abre * 60);
+  ver($("desliza"), 1 - lim(abre / .3));
+  ver($("f-cierre"), lim(cierra / .5) * (1 - lim(vuela / .25)), mez(30, 0, lim(cierra / .5)) - vuela * 60);
+  ver($("f-envio"), lim((vuela - .6) / .25), mez(36, 0, suave(lim((vuela - .6) / .25))));
+  $("estrella").style.transform = `scale(${1 + Math.sin(lim((vuela - .7) / .3) * Math.PI) * 1.1 + vuela * .25})`;
+
+  const n = CARTA.regalos.length;
+  estado(vuela > .8 ? "Carta enviada" : vuela > .02 ? "Volando a Oriente" : cierra > .9 ? "Sellada" : entra > .02 || pliega > .4 ? "Guardando la carta" : grande > .5 ? `${n} ${n === 1 ? "deseo" : "deseos"}` : abre > .05 ? "Abriendo el sobre" : "Para Oriente");
+}
+
+/* ---------- Estrellas, polvo dorado y chispas ---------- */
+const lz = $("polvo"), cx = lz.getContext("2d");
+let cw, ch, est = [], pol = [], chi = [];
+function cielo() {
+  const r = Math.min(devicePixelRatio || 1, 2);
+  cw = lz.clientWidth; ch = lz.clientHeight; lz.width = cw * r; lz.height = ch * r; cx.setTransform(r, 0, 0, r, 0, 0);
+  const R = Math.random;
+  est = Array.from({ length: 90 }, () => ({ x: R() * cw, y: R() * ch * .78, r: R() * 1.2 + .3, f: R() * 7 }));
+  pol = Array.from({ length: 34 }, () => ({ x: R() * cw, y: R() * ch, r: R() * 1.8 + .8, v: R() * .35 + .15, f: R() * 7 }));
+}
+function chispas(x, y, n) {
+  if (calma) return;
+  for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = Math.random() * 6 + 1.5; chi.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, l: 1, r: Math.random() * 2.6 + 1 }); }
+}
+function dibujar(t, alba, dy) {
+  cx.clearRect(0, 0, cw, ch);
+  const punto = (x, y, r, a, col) => { cx.globalAlpha = lim(a); cx.fillStyle = col; cx.beginPath(); cx.arc(x, y, r, 0, 6.3); cx.fill(); };
+  est.forEach(e => punto(e.x, e.y, e.r, (.55 + .4 * Math.sin(t / 700 + e.f)) * (1 - alba * .8), "#fff"));
+  pol.forEach(p => {
+    p.y = (p.y + p.v - dy * .05 * p.r + ch) % ch; p.x += Math.sin(t / 1300 + p.f) * .25;
+    punto(p.x, p.y, p.r, .3 + .3 * Math.sin(t / 900 + p.f), "#f8d68d");
+  });
+  chi = chi.filter(c => (c.l -= .016) > 0);
+  chi.forEach(c => { c.x += c.vx; c.y += c.vy; c.vx *= .97; c.vy = c.vy * .97 + .09; punto(c.x, c.y, c.r, c.l, "#ffdf95"); });
+}
+
+/* ---------- Bucle ---------- */
+let pos = scrollY, dyPrev = pos;
+function bucle(t) {
+  const meta = scrollY;
+  pos += (meta - pos) * .16; if (Math.abs(meta - pos) < .3) pos = meta;
+  const g = lim(pos / Math.max(1, document.documentElement.scrollHeight - innerHeight));
+  pintar(lim(pos, 0, total));
+  const alba = suave(lim((g - .55) / .45));
+  $("alba").style.opacity = alba;
+  $("anillo").style.strokeDashoffset = 44 * (1 - g);
+  $("camellos").style.transform = `translateX(${mez(-30, vw - 100, g)}px)`;
+  dibujar(t, alba, pos - dyPrev); dyPrev = pos;
+  requestAnimationFrame(bucle);
+}
+
+/* ---------- Cuenta atrás ---------- */
+function cuenta() {
+  const a = new Date();
+  let r = new Date(a.getFullYear(), 0, 6);
+  if (a.getMonth() === 0 && a.getDate() === 6) { $("titulo-cuenta").textContent = "¡Hoy es el Día de Reyes!"; r = a; }
+  else if (a > r) r = new Date(a.getFullYear() + 1, 0, 6);
+  const s = Math.max(0, Math.floor((r - a) / 1000));
+  $("d").textContent = Math.floor(s / 86400); $("h").textContent = Math.floor(s / 3600) % 24;
+  $("m").textContent = Math.floor(s / 60) % 60; $("s").textContent = s % 60;
+}
+cuenta(); setInterval(cuenta, 1000);
+
+/* ---------- Interacción ---------- */
+const cajas = [...document.querySelectorAll(".fila input")];
+cajas.forEach(c => c.addEventListener("change", () => {
+  const b = c.getBoundingClientRect(); if (c.checked) chispas(b.left + 26, b.top + 16, 16);
+  const todo = cajas.every(k => k.checked);
+  $("aviso").textContent = todo ? "Todo listo. Ahora, a dormir pronto." : "Déjalo todo listo la noche del 5.";
+  if (todo) chispas(cw / 2, ch * .4, 110);
+}));
+$("otra").onclick = () => scrollTo({ top: 0, behavior: calma ? "auto" : "smooth" });
+
+const io = new IntersectionObserver(l => l.forEach(e => e.target.classList.toggle("ve", e.isIntersecting)), { threshold: .12 });
+document.querySelectorAll(".sube").forEach(e => io.observe(e));
+
+medir(); cielo();
+let ancho = innerWidth, alto = innerHeight;
+addEventListener("resize", () => {
+  /* en el móvil la barra del navegador cambia el alto: se ignora */
+  if (innerWidth === ancho && Math.abs(innerHeight - alto) < 140) return;
+  ancho = innerWidth; alto = innerHeight; medir(); cielo();
+});
+if (document.fonts) document.fonts.ready.then(medir);
+if (calma) { estado("Para Oriente"); dibujar(0, 0, 0); } else requestAnimationFrame(bucle);
+</script>
+</body>
+</html>
